@@ -1,0 +1,304 @@
+/* content.css - 翻译弹出框样式 */
+
+/* 翻译结果弹出框 */
+.translate-popup {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 420px;
+  min-width: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.translate-popup.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* 亮色主题 */
+.translate-popup.theme-light {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1a1a2e;
+}
+
+/* 暗色主题 */
+.translate-popup.theme-dark {
+  background: rgba(30, 30, 46, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cdd6f4;
+}
+
+/* 头部 */
+.translate-popup .popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px;
+  gap: 8px;
+}
+
+.translate-popup .popup-header .lang-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.theme-light .popup-header .lang-badge {
+  background: rgba(0, 0, 0, 0.05);
+  color: #666;
+}
+
+.theme-dark .popup-header .lang-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a6adc8;
+}
+
+.translate-popup .popup-header .lang-arrow {
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+.translate-popup .popup-header .close-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.theme-light .popup-header .close-btn {
+  color: #999;
+}
+
+.theme-light .popup-header .close-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #333;
+}
+
+.theme-dark .popup-header .close-btn {
+  color: #6c7086;
+}
+
+.theme-dark .popup-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cdd6f4;
+}
+
+/* 原文区域 */
+.translate-popup .source-text {
+  padding: 4px 14px 8px;
+  font-size: 13px;
+  opacity: 0.55;
+  word-break: break-word;
+  border-bottom: 1px solid transparent;
+}
+
+.theme-light .source-text {
+  border-bottom-color: rgba(0, 0, 0, 0.05);
+}
+
+.theme-dark .source-text {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 翻译结果 */
+.translate-popup .result-text {
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.7;
+}
+
+/* 词典释义 */
+.translate-popup .definitions {
+  padding: 0 14px 10px;
+}
+
+.translate-popup .definitions .def-item {
+  margin-bottom: 8px;
+}
+
+.translate-popup .definitions .def-pos {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.theme-light .def-pos {
+  color: #89b4fa;
+}
+
+.theme-dark .def-pos {
+  color: #89b4fa;
+}
+
+.translate-popup .definitions .def-entry {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.translate-popup .definitions .def-reverse {
+  font-size: 12px;
+  opacity: 0.5;
+  margin-top: 1px;
+}
+
+/* 底部操作栏 */
+.translate-popup .popup-footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-top: 1px solid transparent;
+}
+
+.theme-light .popup-footer {
+  border-top-color: rgba(0, 0, 0, 0.05);
+}
+
+.theme-dark .popup-footer {
+  border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+.translate-popup .popup-footer .action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.theme-light .popup-footer .action-btn {
+  color: #666;
+}
+
+.theme-light .popup-footer .action-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+.theme-dark .popup-footer .action-btn {
+  color: #a6adc8;
+}
+
+.theme-dark .popup-footer .action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cdd6f4;
+}
+
+.translate-popup .popup-footer .action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 加载动画 */
+.translate-popup .loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px;
+  gap: 8px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.translate-popup .loading .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 错误提示 */
+.translate-popup .error-msg {
+  padding: 16px 14px;
+  font-size: 13px;
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* 滚动条美化 */
+.translate-popup::-webkit-scrollbar {
+  width: 4px;
+}
+
+.translate-popup::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.translate-popup::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 2px;
+}
+
+.translate-popup::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}
+
+/* 复制成功提示 */
+.copy-toast {
+  position: fixed;
+  z-index: 2147483647;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy-toast.theme-light {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+.copy-toast.theme-dark {
+  background: rgba(200, 200, 255, 0.15);
+  color: #cdd6f4;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

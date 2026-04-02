@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>划词翻译 - 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 380px;
+      min-height: 480px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fafbfc;
+    }
+
+    .header {
+      padding: 20px 20px 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .content {
+      padding: 16px 20px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .form-group select,
+    .form-group input[type="text"],
+    .form-group input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #333;
+      background: white;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      border-color: #667eea;
+    }
+
+    .form-group input::placeholder {
+      color: #bbb;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .toggle-row span {
+      font-size: 13px;
+      color: #444;
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle .slider {
+      position: absolute;
+      inset: 0;
+      background: #ddd;
+      border-radius: 11px;
+      transition: background 0.2s;
+    }
+
+    .toggle .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .toggle input:checked + .slider {
+      background: #667eea;
+    }
+
+    .toggle input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-danger {
+      background: #ff6b6b;
+      color: white;
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #e0e0e0;
+      color: #666;
+    }
+
+    .divider {
+      height: 1px;
+      background: #eee;
+      margin: 16px 0;
+    }
+
+    .history-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-source {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-result {
+      font-size: 13px;
+      color: #333;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-meta {
+      font-size: 10px;
+      color: #bbb;
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: #bbb;
+      font-size: 12px;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      margin-bottom: 16px;
+      background: #f0f0f5;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px 0;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      color: #888;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: #333;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .api-hint {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    .footer {
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #ccc;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* 滚动条 */
+    .history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .history-list::-webkit-scrollbar-thumb {
+      background: #ddd;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🌐 划词翻译</h1>
+    <p>选中文字，即刻翻译</p>
+  </div>
+
+  <div class="content">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="settings">设置</button>
+      <button class="tab-btn" data-tab="history">历史记录</button>
+    </div>
+
+    <!-- 设置面板 -->
+    <div class="tab-content active" id="tab-settings">
+      <div class="section">
+        <div class="section-title">翻译引擎</div>
+        <div class="form-group">
+          <label>翻译接口</label>
+          <select id="apiProvider">
+            <option value="google">Google 翻译（免费）</option>
+            <option value="mymemory">MyMemory（免费）</option>
+            <option value="deepl">DeepL（需 API Key）</option>
+          </select>
+        </div>
+        <div class="form-group" id="deeplKeyGroup" style="display:none;">
+          <label>DeepL API Key</label>
+          <input type="text" id="deeplApiKey" placeholder="输入你的 DeepL API Key">
+          <div class="api-hint">在 <a href="https://www.deepl.com/pro-api" target="_blank">deepl.com</a> 免费注册获取</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">语言设置</div>
+        <div class="form-group">
+          <label>源语言</label>
+          <select id="sourceLang">
+            <option value="auto">自动检测</option>
+            <option value="zh-CN">中文（简体）</option>
+            <option value="zh-TW">中文（繁体）</option>
+            <option value="en">英语</option>
+            <option value="ja">日语</option>
+            <option value="ko">韩语</option>
+            <option value="fr">法语</option>
+            <option value="de">德语</option>
+            <option value="es">西班牙语</option>
+            <option value="pt">葡萄牙语</option>
+            <option value="ru">俄语</option>
+            <option value="it">意大利语</option>
+            <option value="ar">阿拉伯语</option>
+            <option value="th">泰语</option>
+            <option value="vi">越南语</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>目标语言</label>
+          <select id="targetLang">
+            <option value="zh-CN">中文（简体）</option>
+            <option value="zh-TW">中文（繁体）</option>
+            <option value="en">英语</option>
+            <option value="ja">日语</option>
+            <option value="ko">韩语</option>
+            <option value="fr">法语</option>
+            <option value="de">德语</option>
+            <option value="es">西班牙语</option>
+            <option value="pt">葡萄牙语</option>
+            <option value="ru">俄语</option>
+            <option value="it">意大利语</option>
+            <option value="ar">阿拉伯语</option>
+            <option value="th">泰语</option>
+            <option value="vi">越南语</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">外观</div>
+        <div class="form-group">
+          <label>主题</label>
+          <select id="theme">
+            <option value="auto">跟随系统</option>
+            <option value="light">亮色</option>
+            <option value="dark">暗色</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>字体大小</label>
+          <input type="number" id="fontSize" min="12" max="20" value="14">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">其他</div>
+        <div class="toggle-row">
+          <span>启用划词翻译</span>
+          <label class="toggle">
+            <input type="checkbox" id="enabled" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>保存翻译历史</span>
+          <label class="toggle">
+            <input type="checkbox" id="historyEnabled" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="saveBtn">保存设置</button>
+    </div>
+
+    <!-- 历史记录面板 -->
+    <div class="tab-content" id="tab-history">
+      <div class="history-list" id="historyList">
+        <div class="empty-state">暂无翻译记录</div>
+      </div>
+      <div class="divider"></div>
+      <button class="btn btn-danger" id="clearHistoryBtn">清除所有记录</button>
+    </div>
+  </div>
+
+  <div class="footer">划词翻译 v1.0.0 · 快捷键 Alt+T</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
